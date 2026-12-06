@@ -110,7 +110,7 @@
     font-family: var(--font-poppins);
     line-height: 1.25;
   }
-
+}
 
 @layer components {
   .btn {
@@ -140,5 +140,4 @@
   .reveal.active {
     @apply opacity-100 translate-y-0;
   }
-}
 }

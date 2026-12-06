@@ -58,16 +58,6 @@ const Contact = () => {
               </div>
             </div>
             
-            <div className="flex items-start gap-6 group p-6 rounded-2xl glass-panel hover:border-accent-blue/50 transition-all">
-              <div className="w-14 h-14 rounded-2xl bg-white/5 border border-glass-border flex justify-center items-center text-accent-blue group-hover:bg-accent-blue/10 group-hover:scale-110 transition-all duration-300">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.24c3-.3 6-1.5 6-6.76a5.2 5.2 0 0 0-1.5-3.8 4.8 4.8 0 0 0-.1-3.8s-1.2-.4-3.9 1.4a13.3 13.3 0 0 0-7 0c-2.7-1.8-3.9-1.4-3.9-1.4a4.8 4.8 0 0 0-.1 3.8 5.2 5.2 0 0 0-1.5 3.8c0 5.2 3 6.4 6 6.76-.7.6-1 1.5-1 3.24V22" /><path d="M9 20c-3 1-5-1-6-3" /></svg>
-              </div>
-              <div>
-                <span className="block text-sm text-muted mb-1">GitHub</span>
-                <a href="https://github.com/Fozia31" target="_blank" rel="noreferrer" className="text-xl font-medium hover:text-accent-blue transition-colors">github.com/Fozia31</a>
-              </div>
-            </div>
-            
             <div className="flex items-start gap-6 group p-6 rounded-2xl glass-panel hover:border-accent-blue/50 transition-all flex-shrink-0">
               <div className="w-14 h-14 rounded-2xl bg-white/5 border border-glass-border flex justify-center items-center text-accent-blue group-hover:bg-accent-blue/10 group-hover:scale-110 transition-all duration-300 flex-shrink-0">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.24c3-.3 6-1.5 6-6.76a5.2 5.2 0 0 0-1.5-3.8 4.8 4.8 0 0 0-.1-3.8s-1.2-.4-3.9 1.4a13.3 13.3 0 0 0-7 0c-2.7-1.8-3.9-1.4-3.9-1.4a4.8 4.8 0 0 0-.1 3.8 5.2 5.2 0 0 0-1.5 3.8c0 5.2 3 6.4 6 6.76-.7.6-1 1.5-1 3.24V22" /><path d="M9 20c-3 1-5-1-6-3" /></svg>

@@ -36,12 +36,12 @@ const Hero = () => {
                   <path d="M12 .5C5.73.5.75 5.48.75 11.76c0 4.96 3.22 9.16 7.69 10.64.56.1.77-.24.77-.54 0-.27-.01-1-.02-1.96-3.13.68-3.79-1.51-3.79-1.51-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .17 1.57.99 1.95 1.69.61 1.07 1.66.76 2.07.58.06-.45.25-.76.45-.93-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.15-3.02-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15.89-.25 1.85-.38 2.8-.38.95 0 1.91.13 2.8.38 2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.79 1.15 1.8 1.15 3.02 0 4.32-2.64 5.27-5.16 5.55.26.22.49.65.49 1.31 0 .95-.01 1.72-.01 1.95 0 .3.21.65.78.54C19.03 20.92 22.25 16.72 22.25 11.76 22.25 5.48 17.27.5 11 .5z" fill="currentColor"/>
                 </svg>
               </a>
-              <a href="https://www.linkedin.com/in/foziya-damtew-4ab859338/" className="p-3.5 rounded-full bg-glass-bg border border-glass-border hover:bg-accent-blue/10 hover:border-accent-blue/30 transition-all text-muted hover:text-accent-blue" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/foziya-damtew-4ab859338/" target="_blank" rel="noopener noreferrer" className="p-3.5 rounded-full bg-glass-bg border border-glass-border hover:bg-accent-blue/10 hover:border-accent-blue/30 transition-all text-muted hover:text-accent-blue" aria-label="LinkedIn">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-text">
                   <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.84v2.18h.05c.54-1.02 1.86-2.09 3.84-2.09 4.11 0 4.87 2.7 4.87 6.21V24h-4v-7.5c0-1.79-.03-4.09-2.5-4.09-2.5 0-2.88 1.95-2.88 3.98V24h-4V8z" fill="currentColor"/>
                 </svg>
               </a>
-              <a href="foziyadamtew00@gmail.com" className="p-3.5 rounded-full bg-glass-bg border border-glass-border hover:bg-emerald-400/10 hover:border-emerald-400/30 transition-all text-muted hover:text-emerald-400">
+              <a href="mailto:foziyadamtew00@gmail.com" className="p-3.5 rounded-full bg-glass-bg border border-glass-border hover:bg-emerald-400/10 hover:border-emerald-400/30 transition-all text-muted hover:text-emerald-400" aria-label="Email">
                 <Mail size={20} />
               </a>
             </div>

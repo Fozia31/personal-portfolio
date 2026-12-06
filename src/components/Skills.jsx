@@ -1,122 +1,143 @@
-import { Layout, Database, Server, Terminal, Code2, Cpu } from 'lucide-react';
+import {
+  Layout,
+  Server,
+  Cloud,
+  Wrench,
+  Globe,
+  Code2,
+} from 'lucide-react';
+import {
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiTypescript,
+  SiFramer,
+  SiFigma,
+  SiNodedotjs,
+  SiExpress,
+  SiPython,
+  SiMongodb,
+  SiPostgresql,
+  SiRedis,
+  SiGraphql,
+  SiDocker,
+  SiGithubactions,
+  SiVercel,
+  SiNginx,
+  SiGit,
+  SiPostman,
+  SiJest,
+} from 'react-icons/si';
+import { FaAws } from 'react-icons/fa';
 
 const Skills = () => {
   const skillCategories = [
     {
-      title: "Frontend Engineering",
-      icon: <Layout size={24} />,
-      color: "from-accent-purple to-pink-500",
-      lightColor: "text-accent-purple",
+      title: "Frontend & Design",
+      subtitle: "Fast, responsive interfaces users love",
+      icon: <Layout size={20} />,
+      accent: "from-violet-500 to-fuchsia-500",
+      iconColor: "text-violet-400",
       skills: [
-        { name: "React.js", level: "Advanced" },
-        { name: "Next.js", level: "Intermediate" },
-        { name: "Tailwind CSS", level: "Advanced" },
-        { name: "JavaScript/TypeScript", level: "Advanced" },
-        { name: "Framer Motion", level: "Intermediate" }
+        { name: "React", icon: <SiReact className="text-[#61DAFB]" /> },
+        { name: "Next.js", icon: <SiNextdotjs className="text-text" /> },
+        { name: "TypeScript", icon: <SiTypescript className="text-[#3178C6]" /> },
+        { name: "Tailwind CSS", icon: <SiTailwindcss className="text-[#06B6D4]" /> },
+        { name: "Framer Motion", icon: <SiFramer className="text-[#0055FF]" /> },
+        { name: "Figma", icon: <SiFigma className="text-[#F24E1E]" /> },
       ]
     },
     {
-      title: "Backend Development",
-      icon: <Server size={24} />,
-      color: "from-accent-blue to-cyan-500",
-      lightColor: "text-accent-blue",
+      title: "Backend & Databases",
+      subtitle: "Reliable servers and secure data storage",
+      icon: <Server size={20} />,
+      accent: "from-blue-500 to-cyan-400",
+      iconColor: "text-blue-400",
       skills: [
-        { name: "Node.js", level: "Advanced" },
-        { name: "Express.js", level: "Advanced" },
-        { name: "Python", level: "Intermediate" },
-        { name: "RESTful APIs", level: "Advanced" },
-        { name: "GraphQL", level: "Beginner" }
+        { name: "Node.js", icon: <SiNodedotjs className="text-[#339933]" /> },
+        { name: "Express.js", icon: <SiExpress className="text-text" /> },
+        { name: "Python", icon: <SiPython className="text-[#3776AB]" /> },
+        { name: "MongoDB", icon: <SiMongodb className="text-[#47A248]" /> },
+        { name: "PostgreSQL", icon: <SiPostgresql className="text-[#4169E1]" /> },
+        { name: "Redis", icon: <SiRedis className="text-[#DC382D]" /> },
       ]
     },
     {
-      title: "Databases & Architecture",
-      icon: <Database size={24} />,
-      color: "from-emerald-400 to-teal-500",
-      lightColor: "text-emerald-400",
+      title: "APIs & Cloud",
+      subtitle: "Smooth integrations and scalable hosting",
+      icon: <Cloud size={20} />,
+      accent: "from-emerald-400 to-teal-500",
+      iconColor: "text-emerald-400",
       skills: [
-        { name: "MongoDB", level: "Advanced" },
-        { name: "PostgreSQL", level: "Intermediate" },
-        { name: "Redis", level: "Beginner" },
-        { name: "System Design", level: "Intermediate" },
-        { name: "Microservices", level: "Intermediate" }
+        { name: "REST APIs", icon: <Globe size={20} className="text-cyan-400" /> },
+        { name: "GraphQL", icon: <SiGraphql className="text-[#E10098]" /> },
+        { name: "AWS", icon: <FaAws className="text-[#FF9900]" /> },
+        { name: "Docker", icon: <SiDocker className="text-[#2496ED]" /> },
+        { name: "Vercel", icon: <SiVercel className="text-text" /> },
+        { name: "GitHub Actions", icon: <SiGithubactions className="text-[#2088FF]" /> },
       ]
     },
     {
-      title: "DevOps & Cloud",
-      icon: <Cpu size={24} />,
-      color: "from-orange-400 to-red-500",
-      lightColor: "text-orange-400",
+      title: "Tools & Quality",
+      subtitle: "Clean code, testing, and smooth delivery",
+      icon: <Wrench size={20} />,
+      accent: "from-amber-400 to-orange-500",
+      iconColor: "text-amber-400",
       skills: [
-        { name: "Docker", level: "Intermediate" },
-        { name: "AWS", level: "Intermediate" },
-        { name: "CI/CD (GitHub Actions)", level: "Intermediate" },
-        { name: "Vercel / Netlify", level: "Advanced" },
-        { name: "Nginx", level: "Beginner" }
-      ]
-    },
-    {
-      title: "Tools & Workflow",
-      icon: <Terminal size={24} />,
-      color: "from-gray-400 to-gray-600",
-      lightColor: "text-gray-300",
-      skills: [
-        { name: "Git & GitHub", level: "Advanced" },
-        { name: "VS Code", level: "Advanced" },
-        { name: "Postman", level: "Advanced" },
-        { name: "Figma", level: "Intermediate" },
-        { name: "Jest / Testing", level: "Intermediate" }
-      ]
-    },
-    {
-      title: "Core Concepts",
-      icon: <Code2 size={24} />,
-      color: "from-indigo-400 to-blue-600",
-      lightColor: "text-indigo-400",
-      skills: [
-        { name: "Data Structures", level: "Advanced" },
-        { name: "Algorithms", level: "Advanced" },
-        { name: "Object Oriented", level: "Advanced" },
-        { name: "Clean Architecture", level: "Intermediate" },
-        { name: "Agile/Scrum", level: "Advanced" }
+        { name: "Git & GitHub", icon: <SiGit className="text-[#F05032]" /> },
+        { name: "VS Code", icon: <Code2 size={20} className="text-[#007ACC]" /> },
+        { name: "Postman", icon: <SiPostman className="text-[#FF6C37]" /> },
+        { name: "Jest", icon: <SiJest className="text-[#C21325]" /> },
+        { name: "Nginx", icon: <SiNginx className="text-[#009639]" /> },
       ]
     }
   ];
 
   return (
-    <section id="skills" className="section relative bg-black/20">
-      {/* Background Decorators */}
-      <div className="absolute top-1/3 -left-64 w-96 h-96 bg-accent-purple/5 blur-[120px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-1/3 -right-64 w-96 h-96 bg-accent-blue/5 blur-[120px] rounded-full pointer-events-none"></div>
+    <section id="skills" className="section relative">
+      {/* Soft Background Glows */}
+      <div className="absolute top-1/4 -left-48 w-80 h-80 bg-accent-purple/10 blur-[120px] rounded-full pointer-events-none"></div>
+      <div className="absolute bottom-1/4 -right-48 w-80 h-80 bg-accent-blue/10 blur-[120px] rounded-full pointer-events-none"></div>
 
-      <div className="container relative z-10 max-w-6xl">
-        <div className="text-center mb-20 reveal">
-          <span className="text-accent-neon text-sm uppercase tracking-[3px] font-bold block mb-3">Expertise</span>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white">Technical <span className="gradient-text">Arsenal</span></h2>
-          <p className="mt-4 text-muted max-w-2xl mx-auto text-lg">A comprehensive overview of the technologies, tools, and paradigms I leverage to build robust digital solutions.</p>
+      <div className="container relative z-10 max-w-5xl">
+        <div className="text-center mb-14 reveal">
+          <span className="text-accent-neon text-xs uppercase tracking-[3px] font-bold block mb-3">Expertise</span>
+          <h2 className="text-4xl md:text-5xl font-extrabold text-text">
+            Tools & <span className="gradient-text">Technologies</span>
+          </h2>
+          <p className="mt-3 text-muted max-w-xl mx-auto text-base md:text-lg">
+            Everything I use to design, build, and launch your product.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {skillCategories.map((category, idx) => (
-            <div 
-              key={category.title} 
-              className="glass-panel p-8 reveal hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-500 group relative overflow-hidden" 
-              style={{ animationDelay: `${idx * 0.1}s` }}
+            <div
+              key={category.title}
+              className="glass-panel p-6 sm:p-7 reveal group relative overflow-hidden hover:-translate-y-1 transition-all duration-300"
+              style={{ animationDelay: `${idx * 0.08}s` }}
             >
-              {/* Card Gradient Hover Overlay */}
-              <div val className={`absolute inset-0 opacity-0 group-hover:opacity-10 bg-gradient-to-br ${category.color} transition-opacity duration-500`}></div>
-              
-              <div className="flex items-center gap-4 mb-6 relative z-10">
-                <div className={`p-3.5 rounded-xl bg-white/5 border border-glass-border shadow-sm group-hover:scale-110 transition-transform duration-300 ${category.lightColor}`}>
+              {/* Subtle top accent line */}
+              <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${category.accent} opacity-60 group-hover:opacity-100 transition-opacity`}></div>
+
+              <div className="flex items-center gap-3.5 mb-6">
+                <div className={`p-2.5 rounded-xl bg-accent-purple/10 border border-glass-border ${category.iconColor} group-hover:scale-110 transition-transform duration-300`}>
                   {category.icon}
                 </div>
-                <h3 className="text-xl font-bold tracking-tight text-white">{category.title}</h3>
+                <div>
+                  <h3 className="text-lg font-bold text-text leading-snug">{category.title}</h3>
+                  <p className="text-xs text-muted">{category.subtitle}</p>
+                </div>
               </div>
-              
-              <div className="space-y-3 relative z-10">
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {category.skills.map((skill) => (
-                  <div key={skill.name} className="flex justify-between items-center py-2 border-b border-white/5 last:border-0 group/skill">
-                    <span className="text-gray-300 font-medium group-hover/skill:text-white transition-colors">{skill.name}</span>
-                    <span className="text-xs uppercase tracking-wider text-muted group-hover/skill:text-gray-400 font-semibold">{skill.level}</span>
+                  <div
+                    key={skill.name}
+                    className="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl bg-white/[0.03] dark:bg-white/[0.04] border border-glass-border hover:border-accent-purple/40 hover:bg-accent-purple/[0.06] hover:-translate-y-0.5 transition-all duration-200 text-center"
+                  >
+                    <span className="text-2xl flex items-center justify-center">{skill.icon}</span>
+                    <span className="text-xs sm:text-sm font-medium text-text">{skill.name}</span>
                   </div>
                 ))}
               </div>

@@ -9,10 +9,11 @@ const Navbar = ({ scrollY, theme, toggleTheme }) => {
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-bg/90 backdrop-blur-md border-b border-glass-border py-4' : 'py-6'}`}>
       <div className="container flex justify-between items-center">
-        <a href="#hero" className="font-poppins text-2xl font-bold tracking-tight">
-          <span className="text-accent-purple">&lt;</span>
-          Fozia
-          <span className="text-accent-blue">/&gt;</span>
+        <a href="#hero" className="inline-flex items-center gap-2.5 font-poppins text-xl font-bold tracking-tight group">
+          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-purple to-accent-blue text-white flex items-center justify-center text-sm font-extrabold shadow-md shadow-accent-purple/25 group-hover:scale-105 transition-transform">
+            FD
+          </span>
+          <span className="text-text">Foziya</span>
         </a>
 
         <div className={`flex gap-8 md:static absolute top-full left-0 w-full md:w-auto flex-col md:flex-row bg-bg/95 backdrop-blur-lg md:bg-transparent p-6 md:p-0 border-b border-glass-border md:border-none duration-300 transition-all ${isOpen ? 'top-[70px] opacity-100 visible shadow-xl' : 'top-[-400px] opacity-0 invisible md:opacity-100 md:visible'}`}>
