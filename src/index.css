@@ -140,4 +140,30 @@
   .reveal.active {
     @apply opacity-100 translate-y-0;
   }
+  .bg-grid {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+  }
+  .dark .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  }
+  .bg-grid-bold {
+    background-size: 48px 48px, 48px 48px, 144px 144px, 144px 144px;
+    background-image:
+      linear-gradient(to right, rgba(99, 102, 241, 0.11) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(99, 102, 241, 0.11) 1px, transparent 1px),
+      linear-gradient(to right, rgba(124, 58, 237, 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 58, 237, 0.22) 1px, transparent 1px);
+  }
+  .dark .bg-grid-bold {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to right, rgba(167, 139, 250, 0.18) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(167, 139, 250, 0.18) 1px, transparent 1px);
+  }
 }
