@@ -51,14 +51,21 @@ function App() {
 
   return (
     <>
-      <div className="fixed inset-0 w-screen h-screen z-[-1] overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full blur-[100px] opacity-40 animate-float-1" style={{ background: 'radial-gradient(circle, #8b5cf6 0%, transparent 70%)' }}></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full blur-[100px] opacity-40 animate-float-2" style={{ background: 'radial-gradient(circle, #3b82f6 0%, transparent 70%)' }}></div>
+      <div className="fixed inset-0 w-screen h-screen z-0 overflow-hidden pointer-events-none">
+        <div
+          className="absolute inset-0 bg-grid blur-[1.5px] opacity-45"
+          style={{
+            maskImage: 'radial-gradient(ellipse 90% 85% at 50% 45%, black 55%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 90% 85% at 50% 45%, black 55%, transparent 100%)',
+          }}
+        ></div>
+        <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full blur-[100px] opacity-30 animate-float-1" style={{ background: 'radial-gradient(circle, #8b5cf6 0%, transparent 70%)' }}></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full blur-[100px] opacity-30 animate-float-2" style={{ background: 'radial-gradient(circle, #3b82f6 0%, transparent 70%)' }}></div>
       </div>
       
       <Navbar scrollY={scrollY} theme={theme} toggleTheme={toggleTheme} />
       
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Skills />
@@ -67,7 +74,7 @@ function App() {
         <Contact />
       </main>
 
-      <footer id="footer" className="bg-glass-bg backdrop-blur-md text-muted pt-16 pb-8 border-t border-glass-border">
+      <footer id="footer" className="relative z-10 bg-glass-bg backdrop-blur-md text-muted pt-16 pb-8 border-t border-glass-border">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
             
