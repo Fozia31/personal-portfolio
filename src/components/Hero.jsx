@@ -5,6 +5,20 @@ import profileImg from '../assets/foziya.png';
 const Hero = () => {
   return (
     <section id="hero" className="pt-32 pb-24 min-h-screen flex items-center relative overflow-hidden">
+      {/* Premium Dual-Scale Hero Grid + Spotlight */}
+      <div
+        className="absolute inset-0 bg-grid-bold pointer-events-none -z-10"
+        style={{
+          maskImage: 'radial-gradient(ellipse 85% 75% at 50% 40%, black 35%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 40%, black 35%, transparent 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-0 pointer-events-none -z-10"
+        style={{
+          background: 'radial-gradient(ellipse 65% 45% at 50% 15%, rgba(139, 92, 246, 0.16), transparent 70%)',
+        }}
+      />
       {/* Abstract Background Shapes */}
       <div className="absolute top-1/4 -right-1/4 w-[800px] h-[800px] bg-gradient-to-tr from-accent-blue/5 to-accent-purple/10 rounded-full blur-[120px] -z-10" />
       <div className="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] bg-gradient-to-tr from-emerald-400/5 to-accent-neon/10 rounded-full blur-[100px] -z-10" />
