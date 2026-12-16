@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --theme-bg: #ffffff;
-  --theme-text: #0f172a;
-  --theme-muted: #475569;
-  --theme-accent-purple: #7c3aed;
-  --theme-accent-blue: #2563eb;
-  --theme-accent-neon: #6366f1;
-  --theme-glass-bg: rgba(255, 255, 255, 0.8);
-  --theme-glass-border: rgba(0, 0, 0, 0.05);
+  --theme-bg: #F0FDF4;
+  --theme-text: #071A16;
+  --theme-muted: #4B635B;
+  --theme-accent-purple: #10B981;
+  --theme-accent-blue: #059669;
+  --theme-accent-neon: #10B981;
+  --theme-glass-bg: rgba(255, 255, 255, 0.85);
+  --theme-glass-border: #D1FAE5;
 }
 
 .dark {
-  --theme-bg: #09090b;
-  --theme-text: #fafafa;
-  --theme-muted: #a1a1aa;
-  --theme-accent-purple: #8b5cf6;
-  --theme-accent-blue: #3b82f6;
-  --theme-accent-neon: #a78bfa;
-  --theme-glass-bg: rgba(24, 24, 27, 0.4);
-  --theme-glass-border: rgba(255, 255, 255, 0.1);
+  --theme-bg: #071A16;
+  --theme-text: #F0FDF4;
+  --theme-muted: #A7BDB4;
+  --theme-accent-purple: #10B981;
+  --theme-accent-blue: #6EE7B7;
+  --theme-accent-neon: #6EE7B7;
+  --theme-glass-bg: rgba(16, 44, 37, 0.85);
+  --theme-glass-border: #244438;
 }
 
 @theme {
@@ -117,7 +117,7 @@
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300;
   }
   .btn-primary {
-    @apply bg-gradient-to-r from-accent-purple to-accent-blue text-white shadow-[0_4px_14px_rgba(139,92,246,0.5)] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(139,92,246,0.5)];
+    @apply bg-[#10B981] hover:bg-[#6EE7B7] hover:text-[#071A16] text-[#F0FDF4] shadow-[0_4px_14px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(110,231,183,0.4)];
   }
   .btn-outline {
     @apply bg-transparent border border-glass-border text-text backdrop-blur-md hover:bg-glass-border hover:border-muted;
@@ -143,27 +143,27 @@
   .bg-grid {
     background-size: 48px 48px;
     background-image:
-      linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
   }
   .dark .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgba(36, 68, 56, 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(36, 68, 56, 0.55) 1px, transparent 1px);
   }
   .bg-grid-bold {
     background-size: 48px 48px, 48px 48px, 144px 144px, 144px 144px;
     background-image:
-      linear-gradient(to right, rgba(99, 102, 241, 0.11) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(99, 102, 241, 0.11) 1px, transparent 1px),
-      linear-gradient(to right, rgba(124, 58, 237, 0.22) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(124, 58, 237, 0.22) 1px, transparent 1px);
+      linear-gradient(to right, rgba(16, 185, 129, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 185, 129, 0.12) 1px, transparent 1px),
+      linear-gradient(to right, rgba(16, 185, 129, 0.24) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 185, 129, 0.24) 1px, transparent 1px);
   }
   .dark .bg-grid-bold {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-      linear-gradient(to right, rgba(167, 139, 250, 0.18) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(167, 139, 250, 0.18) 1px, transparent 1px);
+      linear-gradient(to right, rgba(36, 68, 56, 0.7) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(36, 68, 56, 0.7) 1px, transparent 1px),
+      linear-gradient(to right, rgba(16, 185, 129, 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 185, 129, 0.22) 1px, transparent 1px);
   }
 }
