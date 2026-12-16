@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { ExternalLink, X, Target, Lightbulb, Layers } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
 
 const projectsData = [
   {
@@ -10,7 +12,6 @@ const projectsData = [
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Socket.IO'],
     demo: '#',
     github: 'https://github.com/Fozia31/nexus-cafe-saas',
-    featured: true,
     details: {
       problem: 'Cafés and restaurants often rely on disconnected tools for orders, inventory, and analytics, slowing down daily operations.',
       solution: 'Built a full-featured SaaS ERP with Next.js App Router, Shadcn/Radix UI, TanStack Query, Zustand, and Socket.IO for real-time updates and Recharts analytics.',
@@ -25,7 +26,6 @@ const projectsData = [
     tags: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'WebSockets'],
     demo: '#',
     github: 'https://github.com/Fozia31/Gorzo',
-    featured: true,
     details: {
       problem: 'Patients and doctors need a unified platform for consultations, real-time messaging, content engagement, and secure payments.',
       solution: 'Architected a decoupled Next.js frontend and Express/MongoDB backend featuring role-based user/doctor/admin management, AI conversational assistance, and WebSockets.',
@@ -40,7 +40,6 @@ const projectsData = [
     tags: ['React', 'Node.js', 'MongoDB', 'JWT', 'AI RAG'],
     demo: '#',
     github: 'https://github.com/Fozia31/astu-complaint-system',
-    featured: true,
     details: {
       problem: 'University students and staff lacked a streamlined, transparent digital workflow to submit, track, and resolve campus complaints.',
       solution: 'Developed a full-stack role-based platform with secure JWT authentication and AI-powered Retrieval-Augmented Generation (RAG) for faster issue resolution.',
@@ -55,7 +54,6 @@ const projectsData = [
     tags: ['React', 'TypeScript', 'Bun', 'Express', 'Groq AI'],
     demo: '#',
     github: 'https://github.com/Fozia31/ChatBot',
-    featured: false,
     details: {
       problem: 'Delivering low-latency, responsive AI conversations requires both a clean chat UI and an ultra-fast backend API.',
       solution: 'Built a Vite + React + TypeScript frontend styled with Tailwind CSS 4 and shadcn/ui, connected to a Bun + Express backend running Groq Llama 3.3-70b-versatile.',
@@ -70,7 +68,6 @@ const projectsData = [
     tags: ['React', 'Tailwind CSS', 'Vite'],
     demo: 'https://grant-flow-sigma.vercel.app/',
     github: 'https://github.com/Fozia31/GrantFlow',
-    featured: true,
     details: {
       problem: 'Needed an intuitive and interactive user interface for grant discovery and performance analytics.',
       solution: 'Developed a responsive frontend dashboard with interactive charts, state management, and modern UI components.',
@@ -85,7 +82,6 @@ const projectsData = [
     tags: ['React 19', 'Node.js', 'Express.js 5', 'Tailwind CSS v4'],
     demo: 'https://e-commerce-olive-delta.vercel.app/',
     github: 'https://github.com/CSEC-PROJECT/E-commerce',
-    featured: true,
     details: {
       problem: 'Building a full-stack e-commerce solution with responsive frontend and robust backend.',
       solution: 'Developed a dynamic frontend with React 19, Tailwind CSS v4, Radix UI, and Shadcn UI. Created a backend API using Node.js and Express.js 5.',
@@ -99,8 +95,15 @@ const Projects = () => {
 
   useEffect(() => {
     document.body.style.overflow = activeProject ? 'hidden' : 'auto';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveProject(null);
+    };
+    if (activeProject) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
     return () => {
       document.body.style.overflow = 'auto';
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [activeProject]);
 
@@ -113,7 +116,7 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="section relative">
+    <section id="projects" className="section relative overflow-hidden">
       <div className="container">
         <div className="text-center mb-16 reveal">
           <span className="text-accent-neon text-sm uppercase tracking-[2px] font-semibold block mb-2">What I've built</span>
@@ -125,16 +128,11 @@ const Projects = () => {
           {projectsData.map((project, index) => (
             <div 
               key={project.id} 
-              className="glass-panel overflow-hidden group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] hover:border-white/20 transition-all duration-500 flex flex-col reveal" 
+              className="glass-panel overflow-hidden group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:border-accent-purple/40 transition-all duration-500 flex flex-col reveal" 
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="relative h-56 overflow-hidden">
                 <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                {project.featured && (
-                  <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-accent-neon z-10 text-xs font-semibold text-white shadow-lg">
-                    ⭐ Featured
-                  </div>
-                )}
                 <div className="absolute inset-0 bg-bg/70 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <button className="btn btn-outline" onClick={() => openModal(project)}>
                     View Case Study →
@@ -174,64 +172,117 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Case Study Modal */}
-      <div className={`fixed inset-0 bg-black/40 dark:bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 transition-opacity duration-300 ${activeProject ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`} onClick={closeModal}>
-        <div className={`bg-bg border border-glass-border rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative transition-transform duration-300 ${activeProject ? 'translate-y-0 scale-100' : 'translate-y-8 scale-95'}`} onClick={e => e.stopPropagation()}>
-          <button className="absolute top-4 right-4 bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-text w-10 h-10 rounded-full flex items-center justify-center transition-colors z-10" onClick={closeModal}>
-            <X size={20} />
-          </button>
-          
-          {activeProject && (
-            <div className="p-8 md:p-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 pr-12">{activeProject.title}</h2>
-              <img src={activeProject.image} alt={activeProject.title} className="w-full max-h-72 object-cover rounded-2xl mb-8 shadow-2xl border border-glass-border" />
-              
-              <div className="grid md:grid-cols-2 gap-12">
-                <div>
-                  <div className="mb-8">
-                    <h4 className="text-accent-neon font-bold text-lg mb-3 flex items-center gap-2">🎯 Problem</h4>
-                    <p className="text-muted leading-relaxed">{activeProject.details.problem}</p>
-                  </div>
-                  
-                  <div className="mb-8">
-                    <h4 className="text-accent-blue font-bold text-lg mb-3 flex items-center gap-2">💡 Solution</h4>
-                    <p className="text-muted leading-relaxed">{activeProject.details.solution}</p>
+      {/* Case Study Modal (rendered in portal above navbar) */}
+      {activeProject &&
+        createPortal(
+          <div
+            className="fixed inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 sm:p-6 animate-fadeIn"
+            onClick={closeModal}
+          >
+            <div
+              className="bg-bg border border-glass-border rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Top Cover Image + Title */}
+              <div className="relative h-52 sm:h-60 overflow-hidden rounded-t-3xl">
+                <img
+                  src={activeProject.image}
+                  alt={activeProject.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-black/20" />
+                <button
+                  onClick={closeModal}
+                  aria-label="Close modal"
+                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white backdrop-blur-md border border-white/15 flex items-center justify-center transition-colors"
+                >
+                  <X size={18} />
+                </button>
+
+                <div className="absolute bottom-4 left-6 right-6">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-purple/20 text-accent-neon border border-accent-purple/30 backdrop-blur-md mb-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    {activeProject.demo !== '#' ? 'Live Project' : 'Case Study'}
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-text leading-tight">
+                    {activeProject.title}
+                  </h2>
+                </div>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 sm:p-8 space-y-6">
+                <p className="text-muted text-sm sm:text-base leading-relaxed">
+                  {activeProject.desc}
+                </p>
+
+                {/* Problem & Solution Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-2xl bg-glass-bg border border-glass-border">
+                    <div className="flex items-center gap-2 text-accent-neon font-semibold text-sm mb-2">
+                      <Target size={16} /> Challenge
+                    </div>
+                    <p className="text-muted text-sm leading-relaxed">
+                      {activeProject.details.problem}
+                    </p>
                   </div>
 
-                  <div>
-                    <h4 className="text-accent-purple font-bold text-lg mb-3">⚙️ Tech Stack</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {activeProject.tags.map(tag => (
-                        <span key={tag} className="px-3 py-1.5 bg-white/5 border border-glass-border rounded-lg text-xs font-medium text-muted">
-                          {tag}
-                        </span>
-                      ))}
+                  <div className="p-4 rounded-2xl bg-glass-bg border border-glass-border">
+                    <div className="flex items-center gap-2 text-accent-purple font-semibold text-sm mb-2">
+                      <Lightbulb size={16} /> Solution
                     </div>
+                    <p className="text-muted text-sm leading-relaxed">
+                      {activeProject.details.solution}
+                    </p>
                   </div>
                 </div>
-                
-                <div className="bg-glass-bg border border-glass-border rounded-2xl p-6 h-fit">
-                  <h4 className="text-accent-purple font-bold text-lg mb-4 flex items-center gap-2">📋 Additional Details</h4>
-                  <p className="text-muted leading-relaxed text-sm">{activeProject.details.tech}</p>
-                  
-                  <div className="mt-8 pt-6 border-t border-glass-border">
-                    <div className="flex gap-3">
-                      {activeProject.demo !== '#' && (
-                        <a href={activeProject.demo} target="_blank" rel="noopener noreferrer" className="flex-1 btn btn-primary py-2 text-sm">
-                          Visit <ExternalLink size={14} />
-                        </a>
-                      )}
-                      <a href={activeProject.github} target="_blank" rel="noopener noreferrer" className="flex-1 btn btn-outline py-2 text-sm hover:border-accent-purple">
-                        GitHub
-                      </a>
-                    </div>
+
+                {/* Tech Stack */}
+                <div className="p-4 rounded-2xl bg-glass-bg border border-glass-border">
+                  <div className="flex items-center gap-2 text-text font-semibold text-sm mb-3">
+                    <Layers size={16} className="text-accent-blue" /> Tech Stack
                   </div>
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    {activeProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-glass-border text-xs font-medium text-text"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="text-xs text-muted leading-relaxed">
+                    {activeProject.details.tech}
+                  </p>
+                </div>
+
+                {/* Actions */}
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  {activeProject.demo !== '#' && (
+                    <a
+                      href={activeProject.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 btn btn-primary py-3 text-sm !rounded-xl"
+                    >
+                      <ExternalLink size={16} /> Live Demo
+                    </a>
+                  )}
+                  <a
+                    href={activeProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 btn btn-outline py-3 text-sm !rounded-xl"
+                  >
+                    <SiGithub size={16} /> View on GitHub
+                  </a>
                 </div>
               </div>
             </div>
-          )}
-        </div>
-      </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };
