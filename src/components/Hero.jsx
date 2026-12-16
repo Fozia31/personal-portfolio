@@ -5,23 +5,20 @@ import profileImg from '../assets/foziya.png';
 const Hero = () => {
   return (
     <section id="hero" className="pt-32 pb-24 min-h-screen flex items-center relative overflow-hidden">
-      {/* Premium Dual-Scale Hero Grid + Spotlight */}
+      {/* Subtle 72px Hero Grid + Soft Top-Center Glow */}
       <div
         className="absolute inset-0 bg-grid-bold pointer-events-none -z-10"
         style={{
-          maskImage: 'radial-gradient(ellipse 85% 75% at 50% 40%, black 35%, transparent 100%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 40%, black 35%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, black 0%, rgba(0,0,0,0.6) 55%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 0%, rgba(0,0,0,0.6) 55%, transparent 100%)',
         }}
       />
       <div
         className="absolute inset-0 pointer-events-none -z-10"
         style={{
-          background: 'radial-gradient(ellipse 65% 45% at 50% 15%, rgba(139, 92, 246, 0.18), transparent 70%)',
+          background: 'radial-gradient(ellipse 75% 45% at 50% 0%, rgba(167, 139, 250, 0.18) 0%, rgba(139, 92, 246, 0.08) 45%, transparent 80%)',
         }}
       />
-      {/* Abstract Background Shapes */}
-      <div className="absolute top-1/4 -right-1/4 w-[800px] h-[800px] bg-gradient-to-tr from-accent-blue/5 to-accent-purple/10 rounded-full blur-[120px] -z-10" />
-      <div className="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] bg-gradient-to-tr from-emerald-400/5 to-accent-neon/10 rounded-full blur-[100px] -z-10" />
 
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <Motion.div 
@@ -31,11 +28,6 @@ const Hero = () => {
           className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left z-10"
         >
           
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-glass-bg border border-glass-border text-xs font-medium text-muted mb-6 w-fit mx-auto lg:mx-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Available for new opportunities
-          </div>
-
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-6 tracking-tight leading-[1.1] text-text">
             Software Engineer <br />
             <span className="text-muted font-light">&amp;</span> <span className="gradient-text">Problem Solver</span>

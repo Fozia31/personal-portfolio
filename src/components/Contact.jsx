@@ -114,7 +114,7 @@ const Contact = () => {
 
             <div className="glass-panel p-4 flex items-center gap-3 text-sm text-muted">
               <MapPin size={18} className="text-accent-blue shrink-0" />
-              <span>Based in <strong className="text-text font-medium">Ethiopia</strong> • Open to remote &amp; onsite opportunities</span>
+              <span>Based in <strong className="text-text font-medium">Ethiopia</strong></span>
             </div>
           </div>
 
