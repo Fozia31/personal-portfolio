@@ -47,9 +47,18 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     font-family: var(--font-sans);
     background-color: var(--color-bg);
     color: var(--color-text);
+    max-width: 100%;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -103,8 +112,14 @@
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
+    touch-action: pan-y;
     -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-poppins);
@@ -141,29 +156,25 @@
     @apply opacity-100 translate-y-0;
   }
   .bg-grid {
-    background-size: 48px 48px;
+    background-size: 72px 72px;
     background-image:
-      linear-gradient(to right, rgba(124, 58, 237, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(124, 58, 237, 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
   }
   .dark .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(48, 43, 69, 0.6) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(48, 43, 69, 0.6) 1px, transparent 1px);
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   }
   .bg-grid-bold {
-    background-size: 48px 48px, 48px 48px, 144px 144px, 144px 144px;
+    background-size: 72px 72px;
     background-image:
-      linear-gradient(to right, rgba(124, 58, 237, 0.11) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(124, 58, 237, 0.11) 1px, transparent 1px),
-      linear-gradient(to right, rgba(124, 58, 237, 0.22) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(124, 58, 237, 0.22) 1px, transparent 1px);
+      linear-gradient(to right, rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
   }
   .dark .bg-grid-bold {
     background-image:
-      linear-gradient(to right, rgba(48, 43, 69, 0.75) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(48, 43, 69, 0.75) 1px, transparent 1px),
-      linear-gradient(to right, rgba(139, 92, 246, 0.24) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(139, 92, 246, 0.24) 1px, transparent 1px);
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   }
 }
