@@ -1,5 +1,5 @@
-import { ArrowRight, Download, Mail } from "lucide-react";
-import { motion } from 'framer-motion';
+import { ArrowRight, Mail } from "lucide-react";
+import { motion as Motion } from 'framer-motion';
 import profileImg from '../assets/foziya.png';
 
 const Hero = () => {
@@ -16,7 +16,7 @@ const Hero = () => {
       <div
         className="absolute inset-0 pointer-events-none -z-10"
         style={{
-          background: 'radial-gradient(ellipse 65% 45% at 50% 15%, rgba(139, 92, 246, 0.16), transparent 70%)',
+          background: 'radial-gradient(ellipse 65% 45% at 50% 15%, rgba(16, 185, 129, 0.16), transparent 70%)',
         }}
       />
       {/* Abstract Background Shapes */}
@@ -24,20 +24,25 @@ const Hero = () => {
       <div className="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] bg-gradient-to-tr from-emerald-400/5 to-accent-neon/10 rounded-full blur-[100px] -z-10" />
 
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <motion.div 
+        <Motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left z-10"
         >
           
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-glass-bg border border-glass-border text-xs font-medium text-muted mb-6 w-fit mx-auto lg:mx-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            Available for new opportunities
+          </div>
+
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-6 tracking-tight leading-[1.1] text-text">
             Software Engineer <br />
-            <span className="text-muted font-light">&</span> <span className="gradient-text bg-gradient-to-r from-accent-purple via-accent-neon to-accent-blue bg-clip-text text-transparent">Problem Solver</span>
+            <span className="text-muted font-light">&amp;</span> <span className="gradient-text">Problem Solver</span>
           </h1>
           
           <p className="text-lg md:text-xl text-muted mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
-            I specialize in building exceptional digital experiences. Currently, I'm focused on building accessible, human-centered products utilizing the MERN stack.
+            Hi, I&apos;m <strong className="text-text font-medium">Foziya Damtew</strong>. I build fast, accessible web apps and AI-powered products with React, Next.js, Node.js, and Python.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start items-center">
@@ -60,9 +65,9 @@ const Hero = () => {
               </a>
             </div>
           </div>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div 
+        <Motion.div 
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
@@ -80,12 +85,12 @@ const Hero = () => {
                   <span className="font-bold text-lg">{"{ }"}</span>
                </div>
                <div>
-                 <p className="text-xs text-muted font-medium uppercase tracking-wider">Stack</p>
-                 <p className="font-semibold text-text text-sm">MERN Specialist</p>
+                 <p className="text-xs text-muted font-medium uppercase tracking-wider">Focus</p>
+                 <p className="font-semibold text-text text-sm">Full-Stack &amp; AI</p>
                </div>
             </div>
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
   );
