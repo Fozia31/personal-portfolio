@@ -16,7 +16,7 @@ const Hero = () => {
       <div
         className="absolute inset-0 pointer-events-none -z-10"
         style={{
-          background: 'radial-gradient(ellipse 65% 45% at 50% 15%, rgba(16, 185, 129, 0.16), transparent 70%)',
+          background: 'radial-gradient(ellipse 65% 45% at 50% 15%, rgba(139, 92, 246, 0.18), transparent 70%)',
         }}
       />
       {/* Abstract Background Shapes */}
