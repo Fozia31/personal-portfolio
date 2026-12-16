@@ -11,8 +11,7 @@ import Contact from './components/Contact';
 function App() {
   const [scrollY, setScrollY] = useState(0);
   const [theme, setTheme] = useState(
-    localStorage.getItem('theme') || 
-    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    localStorage.getItem('theme') || 'dark'
   );
 
   useEffect(() => {
@@ -59,8 +58,8 @@ function App() {
             WebkitMaskImage: 'radial-gradient(ellipse 90% 85% at 50% 45%, black 55%, transparent 100%)',
           }}
         ></div>
-        <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full blur-[100px] opacity-30 animate-float-1" style={{ background: 'radial-gradient(circle, #8b5cf6 0%, transparent 70%)' }}></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full blur-[100px] opacity-30 animate-float-2" style={{ background: 'radial-gradient(circle, #3b82f6 0%, transparent 70%)' }}></div>
+        <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full blur-[100px] opacity-25 animate-float-1" style={{ background: 'radial-gradient(circle, #10B981 0%, transparent 70%)' }}></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full blur-[100px] opacity-20 animate-float-2" style={{ background: 'radial-gradient(circle, #6EE7B7 0%, transparent 70%)' }}></div>
       </div>
       
       <Navbar scrollY={scrollY} theme={theme} toggleTheme={toggleTheme} />
@@ -132,9 +131,9 @@ function App() {
           <div className="w-full h-px bg-glass-border mb-8"></div>
 
           <div className="flex flex-col md:flex-row justify-between items-center text-xs opacity-70">
-            <p>&copy; {new Date().getFullYear()} Fozia Damtew. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} Foziya Damtew. All rights reserved.</p>
             <p className="mt-2 md:mt-0 flex items-center gap-1">
-              Designed & Built with <span className="text-red-500 animate-pulse">❤️</span> by Fozia
+              Designed &amp; Built with <span className="text-red-500 animate-pulse">❤️</span> by Foziya
             </p>
           </div>
         </div>
