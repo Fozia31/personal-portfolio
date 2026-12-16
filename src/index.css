@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --theme-bg: #F0FDF4;
-  --theme-text: #071A16;
-  --theme-muted: #4B635B;
-  --theme-accent-purple: #10B981;
-  --theme-accent-blue: #059669;
-  --theme-accent-neon: #10B981;
-  --theme-glass-bg: rgba(255, 255, 255, 0.85);
-  --theme-glass-border: #D1FAE5;
+  --theme-bg: #FAF9FF;
+  --theme-text: #17152A;
+  --theme-muted: #6B6880;
+  --theme-accent-purple: #7C3AED;
+  --theme-accent-blue: #6D5AA8;
+  --theme-accent-neon: #7C3AED;
+  --theme-glass-bg: #FFFFFF;
+  --theme-glass-border: #E7E2F0;
 }
 
 .dark {
-  --theme-bg: #071A16;
-  --theme-text: #F0FDF4;
-  --theme-muted: #A7BDB4;
-  --theme-accent-purple: #10B981;
-  --theme-accent-blue: #6EE7B7;
-  --theme-accent-neon: #6EE7B7;
-  --theme-glass-bg: rgba(16, 44, 37, 0.85);
-  --theme-glass-border: #244438;
+  --theme-bg: #0B0B16;
+  --theme-text: #F8FAFC;
+  --theme-muted: #A1A1B5;
+  --theme-accent-purple: #8B5CF6;
+  --theme-accent-blue: #A78BFA;
+  --theme-accent-neon: #C4B5FD;
+  --theme-glass-bg: rgba(23, 21, 42, 0.88);
+  --theme-glass-border: #302B45;
 }
 
 @theme {
@@ -117,7 +117,7 @@
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300;
   }
   .btn-primary {
-    @apply bg-[#10B981] hover:bg-[#6EE7B7] hover:text-[#071A16] text-[#F0FDF4] shadow-[0_4px_14px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(110,231,183,0.4)];
+    @apply bg-[#7C3AED] hover:bg-[#6D5AA8] dark:bg-[#8B5CF6] dark:hover:bg-[#A78BFA] text-[#F8FAFC] shadow-[0_4px_14px_rgba(124,58,237,0.35)] dark:shadow-[0_4px_14px_rgba(139,92,246,0.4)] hover:-translate-y-0.5;
   }
   .btn-outline {
     @apply bg-transparent border border-glass-border text-text backdrop-blur-md hover:bg-glass-border hover:border-muted;
@@ -143,27 +143,27 @@
   .bg-grid {
     background-size: 48px 48px;
     background-image:
-      linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgba(124, 58, 237, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 58, 237, 0.08) 1px, transparent 1px);
   }
   .dark .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(36, 68, 56, 0.55) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(36, 68, 56, 0.55) 1px, transparent 1px);
+      linear-gradient(to right, rgba(48, 43, 69, 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(48, 43, 69, 0.6) 1px, transparent 1px);
   }
   .bg-grid-bold {
     background-size: 48px 48px, 48px 48px, 144px 144px, 144px 144px;
     background-image:
-      linear-gradient(to right, rgba(16, 185, 129, 0.12) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(16, 185, 129, 0.12) 1px, transparent 1px),
-      linear-gradient(to right, rgba(16, 185, 129, 0.24) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(16, 185, 129, 0.24) 1px, transparent 1px);
+      linear-gradient(to right, rgba(124, 58, 237, 0.11) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 58, 237, 0.11) 1px, transparent 1px),
+      linear-gradient(to right, rgba(124, 58, 237, 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 58, 237, 0.22) 1px, transparent 1px);
   }
   .dark .bg-grid-bold {
     background-image:
-      linear-gradient(to right, rgba(36, 68, 56, 0.7) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(36, 68, 56, 0.7) 1px, transparent 1px),
-      linear-gradient(to right, rgba(16, 185, 129, 0.22) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(16, 185, 129, 0.22) 1px, transparent 1px);
+      linear-gradient(to right, rgba(48, 43, 69, 0.75) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(48, 43, 69, 0.75) 1px, transparent 1px),
+      linear-gradient(to right, rgba(139, 92, 246, 0.24) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 92, 246, 0.24) 1px, transparent 1px);
   }
 }
