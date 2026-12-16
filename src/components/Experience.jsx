@@ -1,6 +1,6 @@
 const Experience = () => {
   return (
-    <section id="experience" className="section relative bg-[#FAF9FF]/60 dark:bg-[#17152A]/40">
+    <section id="experience" className="section relative overflow-hidden bg-[#FAF9FF]/60 dark:bg-[#17152A]/40">
       <div className="container">
         <div className="text-center mb-16 reveal">
           <span className="text-accent-neon text-sm uppercase tracking-[2px] font-semibold block mb-2">My journey</span>

@@ -32,7 +32,7 @@ const Navbar = ({ scrollY, theme, toggleTheme }) => {
         <div className="flex items-center gap-4">
           <button 
             onClick={toggleTheme} 
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-glass-border text-text hover:bg-white/10 transition-colors"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-glass-bg border border-glass-border text-text hover:border-accent-purple/50 transition-colors"
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}

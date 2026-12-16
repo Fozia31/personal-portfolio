@@ -94,7 +94,7 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="section relative">
+    <section id="skills" className="section relative overflow-hidden">
       {/* Soft Background Glows */}
       <div className="absolute top-1/4 -left-48 w-80 h-80 bg-accent-purple/10 blur-[120px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-1/4 -right-48 w-80 h-80 bg-accent-blue/10 blur-[120px] rounded-full pointer-events-none"></div>
