@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 
 const projectsData = [
@@ -97,14 +97,19 @@ const projectsData = [
 const Projects = () => {
   const [activeProject, setActiveProject] = useState(null);
 
+  useEffect(() => {
+    document.body.style.overflow = activeProject ? 'hidden' : 'auto';
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [activeProject]);
+
   const openModal = (project) => {
     setActiveProject(project);
-    document.body.style.overflow = 'hidden';
   };
 
   const closeModal = () => {
     setActiveProject(null);
-    document.body.style.overflow = 'auto';
   };
 
   return (
@@ -146,7 +151,7 @@ const Projects = () => {
                 <p className="text-muted text-sm mb-6 flex-grow">{project.desc}</p>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.tags.map(tag => (
-                    <span key={tag} className="text-xs px-3 py-1 rounded-full bg-white/5 border border-glass-border text-muted">{tag}</span>
+                    <span key={tag} className="text-xs px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-glass-border text-muted">{tag}</span>
                   ))}
                 </div>
                 <div className="flex gap-4">
@@ -178,8 +183,8 @@ const Projects = () => {
           
           {activeProject && (
             <div className="p-8 md:p-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-8 pr-12">{activeProject.title}</h2>
-              <img src={activeProject.image} alt={activeProject.title} className="w-full rounded-2xl mb-12 shadow-2xl border border-glass-border" />
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 pr-12">{activeProject.title}</h2>
+              <img src={activeProject.image} alt={activeProject.title} className="w-full max-h-72 object-cover rounded-2xl mb-8 shadow-2xl border border-glass-border" />
               
               <div className="grid md:grid-cols-2 gap-12">
                 <div>
