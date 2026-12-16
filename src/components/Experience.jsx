@@ -1,6 +1,6 @@
 const Experience = () => {
   return (
-    <section id="experience" className="section relative bg-black/[0.02] dark:bg-slate-900/30">
+    <section id="experience" className="section relative bg-black/[0.02] dark:bg-[#102C25]/40">
       <div className="container">
         <div className="text-center mb-16 reveal">
           <span className="text-accent-neon text-sm uppercase tracking-[2px] font-semibold block mb-2">My journey</span>
@@ -32,7 +32,7 @@ const Experience = () => {
             <div className="absolute left-3.5 md:-left-[7px] top-6 w-3.5 h-3.5 bg-accent-blue rounded-full shadow-[0_0_15px_#3b82f6] z-10 transition-transform duration-300 group-hover:scale-150"></div>
             <div className="font-poppins font-bold text-lg text-accent-blue mb-2">June 2026 – September 2026</div>
             <div className="glass-panel p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border-l-4 border-l-accent-blue">
-              <div className="inline-block px-3 py-1 bg-accent-blue/20 text-blue-300 rounded text-xs font-semibold mb-4 border border-accent-blue/30">
+              <div className="inline-block px-3 py-1 bg-accent-blue/15 text-blue-600 dark:text-blue-300 rounded text-xs font-semibold mb-4 border border-accent-blue/30">
                 🛡️ Internship • Addis Ababa, Ethiopia
               </div>
               <h3 className="text-xl font-bold mb-1">Software Engineering Intern — AI Team</h3>
@@ -52,7 +52,7 @@ const Experience = () => {
             <div className="absolute left-3.5 md:left-auto md:-right-[7px] top-6 w-3.5 h-3.5 bg-cyan-500 rounded-full shadow-[0_0_15px_#06b6d4] z-10 transition-transform duration-300 group-hover:scale-150"></div>
             <div className="font-poppins font-bold text-xl text-cyan-400 mb-2">2025</div>
             <div className="glass-panel p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border-l-4 border-l-cyan-500">
-              <div className="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded text-xs font-semibold mb-4 border border-cyan-500/30">
+              <div className="inline-block px-3 py-1 bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 rounded text-xs font-semibold mb-4 border border-cyan-500/30">
                 🎓 Internship
               </div>
               <h3 className="text-xl font-bold mb-1">Web Developer Intern</h3>
@@ -71,7 +71,7 @@ const Experience = () => {
             <div className="absolute left-3.5 md:-left-[7px] top-6 w-3.5 h-3.5 bg-emerald-500 rounded-full shadow-[0_0_15px_#10b981] z-10 transition-transform duration-300 group-hover:scale-150"></div>
             <div className="font-poppins font-bold text-xl text-emerald-500 mb-2">2024</div>
             <div className="glass-panel p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border-l-4 border-l-emerald-500">
-              <div className="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded text-xs font-semibold mb-4 border border-emerald-500/30">
+              <div className="inline-block px-3 py-1 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 rounded text-xs font-semibold mb-4 border border-emerald-500/30">
                 📚 Learning
               </div>
               <h3 className="text-xl font-bold mb-2">Learning & Building Projects</h3>
