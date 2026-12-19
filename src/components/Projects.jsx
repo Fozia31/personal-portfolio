@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ExternalLink, X, Target, Lightbulb, Layers } from 'lucide-react';
+import { ExternalLink, X, Target, Lightbulb, Layers, ArrowUpRight } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 
 const projectsData = [
   {
     id: 'nexus-cafe',
+    category: 'Full-Stack',
     title: 'Nexus Cafe ERP',
-    desc: 'Enterprise-grade SaaS platform for café and restaurant management, built to digitize daily operations with real-time updates.',
+    desc: 'Enterprise-grade SaaS platform for café and restaurant management with real-time updates.',
     image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2647&auto=format&fit=crop',
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Socket.IO'],
     demo: '#',
@@ -20,8 +21,9 @@ const projectsData = [
   },
   {
     id: 'gorzo',
+    category: 'Full-Stack',
     title: 'Gorzo Healthcare Platform',
-    desc: 'Full-stack healthcare platform connecting doctors and patients with AI assistance, real-time messaging, and payment processing.',
+    desc: 'Full-stack healthcare platform connecting doctors and patients with AI assistance and real-time chat.',
     image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2670&auto=format&fit=crop',
     tags: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'WebSockets'],
     demo: '#',
@@ -34,8 +36,9 @@ const projectsData = [
   },
   {
     id: 'astu-complaint',
+    category: 'AI & ML',
     title: 'ASTU Complaint System',
-    desc: 'Role-based complaint management platform for Adama Science & Technology University with JWT auth and AI RAG support.',
+    desc: 'Role-based complaint management platform for ASTU with JWT auth and AI RAG support.',
     image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2670&auto=format&fit=crop',
     tags: ['React', 'Node.js', 'MongoDB', 'JWT', 'AI RAG'],
     demo: '#',
@@ -48,8 +51,9 @@ const projectsData = [
   },
   {
     id: 'ai-chatbot',
+    category: 'AI & ML',
     title: 'AI ChatBot (Groq Llama 3.3)',
-    desc: 'Full-stack AI chatbot featuring a sleek React + TypeScript interface and a fast Bun + Express backend powered by Groq Llama 3.3.',
+    desc: 'Full-stack AI chatbot with a sleek React + TypeScript UI and fast Bun + Express backend.',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2670&auto=format&fit=crop',
     tags: ['React', 'TypeScript', 'Bun', 'Express', 'Groq AI'],
     demo: '#',
@@ -62,8 +66,9 @@ const projectsData = [
   },
   {
     id: 'grantflow',
+    category: 'Frontend',
     title: 'GrantFlow Platform',
-    desc: 'A responsive frontend web application for grant discovery and management, featuring interactive dashboards and analytics.',
+    desc: 'Responsive web application for grant discovery and management with interactive analytics.',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2670&auto=format&fit=crop',
     tags: ['React', 'Tailwind CSS', 'Vite'],
     demo: 'https://grant-flow-sigma.vercel.app/',
@@ -76,8 +81,9 @@ const projectsData = [
   },
   {
     id: 'ecommerce',
+    category: 'Full-Stack',
     title: 'E-commerce Web Application',
-    desc: 'A full-stack e-commerce web application featuring a responsive, dynamic frontend and a robust backend API.',
+    desc: 'Full-stack e-commerce platform featuring a responsive frontend and a robust REST API.',
     image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2670&auto=format&fit=crop',
     tags: ['React 19', 'Node.js', 'Express.js 5', 'Tailwind CSS v4'],
     demo: 'https://e-commerce-olive-delta.vercel.app/',
@@ -90,8 +96,11 @@ const projectsData = [
   }
 ];
 
+const categories = ['All', 'Full-Stack', 'AI & ML', 'Frontend'];
+
 const Projects = () => {
   const [activeProject, setActiveProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('All');
 
   useEffect(() => {
     document.body.style.overflow = activeProject ? 'hidden' : 'auto';
@@ -115,55 +124,114 @@ const Projects = () => {
     setActiveProject(null);
   };
 
+  const filteredProjects =
+    activeFilter === 'All'
+      ? projectsData
+      : projectsData.filter((p) => p.category === activeFilter);
+
   return (
     <section id="projects" className="section relative overflow-hidden">
-      <div className="container">
-        <div className="text-center mb-16 reveal">
-          <span className="text-accent-neon text-sm uppercase tracking-[2px] font-semibold block mb-2">What I've built</span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">Featured <span className="gradient-text">Projects</span></h2>
-          <p className="text-muted max-w-lg mx-auto">Click any project card to see the full case study</p>
+      <div className="container max-w-6xl">
+        <div className="text-center mb-10 reveal">
+          <span className="text-accent-neon text-xs uppercase tracking-[3px] font-semibold block mb-3">What I&apos;ve Built</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-3">Selected <span className="gradient-text">Projects</span></h2>
+          <p className="text-muted max-w-lg mx-auto text-base">Click any project to explore the case study and code.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projectsData.map((project, index) => (
-            <div 
-              key={project.id} 
-              className="glass-panel overflow-hidden group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:border-accent-purple/40 transition-all duration-500 flex flex-col reveal" 
-              style={{ animationDelay: `${index * 0.1}s` }}
+        {/* Clean Category Filter Tabs */}
+        <div className="flex flex-wrap justify-center gap-2 mb-12 reveal">
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setActiveFilter(category)}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 border ${
+                activeFilter === category
+                  ? 'bg-accent-purple text-white border-accent-purple shadow-sm'
+                  : 'bg-glass-bg text-muted border-glass-border hover:text-text hover:border-accent-purple/40'
+              }`}
             >
-              <div className="relative h-56 overflow-hidden">
-                <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-bg/70 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <button className="btn btn-outline" onClick={() => openModal(project)}>
-                    View Case Study →
-                  </button>
-                </div>
+              {category}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project, index) => (
+            <div
+              key={project.id}
+              className="glass-panel overflow-hidden group hover:-translate-y-1.5 hover:border-accent-purple/40 transition-all duration-300 flex flex-col"
+              style={{ animationDelay: `${index * 0.06}s` }}
+            >
+              <div
+                onClick={() => openModal(project)}
+                className="relative h-48 overflow-hidden cursor-pointer"
+              >
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
+                <span className="absolute top-3 left-3 text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/60 text-white backdrop-blur-md border border-white/10">
+                  {project.category}
+                </span>
+                <span className="absolute bottom-3 right-3 text-xs font-medium px-3 py-1.5 rounded-full bg-bg/90 text-text border border-glass-border opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center gap-1">
+                  Case Study <ArrowUpRight size={13} />
+                </span>
               </div>
-              
-              <div className="p-6 flex-grow flex flex-col">
-                <div className="flex items-center gap-2 mb-2 text-xs font-medium text-emerald-400">
-                  <span className="w-2 h-2 bg-emerald-400 rounded-full"></span> 
-                  {project.demo !== '#' ? 'Live Demo' : 'GitHub Project'}
-                </div>
-                <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                <p className="text-muted text-sm mb-6 flex-grow">{project.desc}</p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.map(tag => (
-                    <span key={tag} className="text-xs px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-glass-border text-muted">{tag}</span>
+
+              <div className="p-5 flex-grow flex flex-col">
+                <h3
+                  onClick={() => openModal(project)}
+                  className="text-lg font-bold text-text mb-1.5 cursor-pointer group-hover:text-accent-neon transition-colors"
+                >
+                  {project.title}
+                </h3>
+                <p className="text-muted text-sm mb-4 line-clamp-2 flex-grow leading-relaxed">
+                  {project.desc}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-glass-border text-muted font-medium"
+                    >
+                      {tag}
+                    </span>
                   ))}
+                  {project.tags.length > 3 && (
+                    <span className="text-[11px] px-2 py-1 rounded-md text-muted font-medium">
+                      +{project.tags.length - 3}
+                    </span>
+                  )}
                 </div>
-                <div className="flex gap-4">
+
+                <div className="flex items-center gap-2.5 pt-3 border-t border-glass-border">
                   {project.demo !== '#' ? (
-                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex-1 btn btn-primary py-2 text-sm !rounded-xl">
-                      <ExternalLink size={16} /> Live Demo
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 btn btn-primary py-2 text-xs !rounded-xl"
+                    >
+                      <ExternalLink size={14} /> Live Demo
                     </a>
                   ) : (
-                    <button onClick={() => openModal(project)} className="flex-1 btn btn-primary py-2 text-sm !rounded-xl">
-                      Case Study →
+                    <button
+                      onClick={() => openModal(project)}
+                      className="flex-1 btn btn-primary py-2 text-xs !rounded-xl"
+                    >
+                      Case Study
                     </button>
                   )}
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex-1 btn btn-ghost py-2 text-sm !rounded-xl border border-glass-border">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.24c3-.3 6-1.5 6-6.76a5.2 5.2 0 0 0-1.5-3.8 4.8 4.8 0 0 0-.1-3.8s-1.2-.4-3.9 1.4a13.3 13.3 0 0 0-7 0c-2.7-1.8-3.9-1.4-3.9-1.4a4.8 4.8 0 0 0-.1 3.8 5.2 5.2 0 0 0-1.5 3.8c0 5.2 3 6.4 6 6.76-.7.6-1 1.5-1 3.24V22" /><path d="M9 20c-3 1-5-1-6-3" /></svg> GitHub
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline py-2 px-3.5 text-xs !rounded-xl"
+                  >
+                    <SiGithub size={14} /> Code
                   </a>
                 </div>
               </div>
@@ -176,21 +244,21 @@ const Projects = () => {
       {activeProject &&
         createPortal(
           <div
-            className="fixed inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 sm:p-6 animate-fadeIn"
+            className="fixed inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 sm:p-6"
             onClick={closeModal}
           >
             <div
-              className="bg-bg border border-glass-border rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative shadow-2xl"
+              className="bg-bg border border-glass-border rounded-3xl w-full max-w-xl max-h-[88vh] overflow-y-auto relative shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Top Cover Image + Title */}
-              <div className="relative h-52 sm:h-60 overflow-hidden rounded-t-3xl">
+              <div className="relative h-48 sm:h-52 overflow-hidden rounded-t-3xl">
                 <img
                   src={activeProject.image}
                   alt={activeProject.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-black/20" />
                 <button
                   onClick={closeModal}
                   aria-label="Close modal"
@@ -200,9 +268,9 @@ const Projects = () => {
                 </button>
 
                 <div className="absolute bottom-4 left-6 right-6">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-purple/20 text-accent-neon border border-accent-purple/30 backdrop-blur-md mb-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-bg/80 text-accent-neon border border-glass-border backdrop-blur-md mb-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    {activeProject.demo !== '#' ? 'Live Project' : 'Case Study'}
+                    {activeProject.category}
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-bold text-text leading-tight">
                     {activeProject.title}
@@ -211,11 +279,7 @@ const Projects = () => {
               </div>
 
               {/* Modal Body */}
-              <div className="p-6 sm:p-8 space-y-6">
-                <p className="text-muted text-sm sm:text-base leading-relaxed">
-                  {activeProject.desc}
-                </p>
-
+              <div className="p-6 space-y-4">
                 {/* Problem & Solution Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-glass-bg border border-glass-border">
@@ -242,7 +306,7 @@ const Projects = () => {
                   <div className="flex items-center gap-2 text-text font-semibold text-sm mb-3">
                     <Layers size={16} className="text-accent-blue" /> Tech Stack
                   </div>
-                  <div className="flex flex-wrap gap-2 mb-3">
+                  <div className="flex flex-wrap gap-2">
                     {activeProject.tags.map((tag) => (
                       <span
                         key={tag}
@@ -252,13 +316,10 @@ const Projects = () => {
                       </span>
                     ))}
                   </div>
-                  <p className="text-xs text-muted leading-relaxed">
-                    {activeProject.details.tech}
-                  </p>
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row gap-3 pt-1">
                   {activeProject.demo !== '#' && (
                     <a
                       href={activeProject.demo}
