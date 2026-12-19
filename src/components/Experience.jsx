@@ -3,8 +3,7 @@ const Experience = () => {
     <section id="experience" className="section relative overflow-hidden bg-[#FAF9FF]/60 dark:bg-[#17152A]/40">
       <div className="container">
         <div className="text-center mb-16 reveal">
-          <span className="text-accent-neon text-sm uppercase tracking-[2px] font-semibold block mb-2">My journey</span>
-          <h2 className="text-4xl md:text-5xl font-bold">Experience & <span className="gradient-text">Timeline</span></h2>
+          <h2 className="text-4xl md:text-5xl font-bold">Experience &amp; <span className="gradient-text">Timeline</span></h2>
         </div>
 
         <div className="max-w-3xl mx-auto relative before:absolute before:inset-0 before:ml-5 md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-accent-purple before:via-accent-blue before:to-emerald-500">

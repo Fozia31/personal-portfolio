@@ -71,14 +71,11 @@ const Contact = () => {
     <section id="contact" className="section relative overflow-hidden">
       <div className="container max-w-5xl relative z-10">
         <div className="text-center mb-14 reveal">
-          <span className="text-accent-neon text-xs uppercase tracking-[3px] font-semibold block mb-3">
-            Connect With Me
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Let&apos;s Work <span className="gradient-text">Together</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-3">
+            Get in <span className="gradient-text">Touch</span>
           </h2>
-          <p className="text-muted max-w-xl mx-auto text-base leading-relaxed">
-            Have a project in mind or just want to say hello? Reach out anytime—I&apos;d love to hear from you.
+          <p className="text-muted max-w-xl mx-auto text-base">
+            Send a message or reach out directly.
           </p>
         </div>
 

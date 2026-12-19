@@ -133,9 +133,8 @@ const Projects = () => {
     <section id="projects" className="section relative overflow-hidden">
       <div className="container max-w-6xl">
         <div className="text-center mb-10 reveal">
-          <span className="text-accent-neon text-xs uppercase tracking-[3px] font-semibold block mb-3">What I&apos;ve Built</span>
           <h2 className="text-4xl md:text-5xl font-bold mb-3">Selected <span className="gradient-text">Projects</span></h2>
-          <p className="text-muted max-w-lg mx-auto text-base">Click any project to explore the case study and code.</p>
+          <p className="text-muted max-w-lg mx-auto text-base">Click any project to view the case study and code.</p>
         </div>
 
         {/* Clean Category Filter Tabs */}

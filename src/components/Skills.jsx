@@ -97,12 +97,11 @@ const Skills = () => {
     <section id="skills" className="section relative overflow-hidden">
       <div className="container relative z-10 max-w-5xl">
         <div className="text-center mb-14 reveal">
-          <span className="text-accent-neon text-xs uppercase tracking-[3px] font-bold block mb-3">Expertise</span>
           <h2 className="text-4xl md:text-5xl font-extrabold text-text">
-            Tools & <span className="gradient-text">Technologies</span>
+            Tools &amp; <span className="gradient-text">Technologies</span>
           </h2>
-          <p className="mt-3 text-muted max-w-xl mx-auto text-base md:text-lg">
-            Everything I use to design, build, and launch your product.
+          <p className="mt-3 text-muted max-w-xl mx-auto text-base">
+            Frameworks, languages, and tools I work with.
           </p>
         </div>
 

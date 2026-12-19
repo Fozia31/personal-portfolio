@@ -1,4 +1,4 @@
-import { Target, Package, Code2, Sparkles, MapPin, GraduationCap, Download } from 'lucide-react';
+import { Target, Package, Code2, MapPin, GraduationCap, Download } from 'lucide-react';
 import profileImg from '../assets/foziya.png';
 
 const stats = [
@@ -34,15 +34,9 @@ const About = () => {
       <div className="container relative z-10 max-w-5xl">
         {/* Section Header */}
         <div className="text-center mb-14 reveal">
-          <span className="text-accent-neon text-xs uppercase tracking-[3px] font-semibold flex items-center justify-center gap-2 mb-3">
-            <Sparkles size={14} /> Get to know me
-          </span>
           <h2 className="text-4xl md:text-5xl font-bold">
             About <span className="gradient-text">Me</span>
           </h2>
-          <p className="text-muted mt-3 max-w-xl mx-auto text-base">
-            Software engineer focused on clean code, scalable systems, and practical AI.
-          </p>
         </div>
 
         {/* Main Row: Profile Card + Bio & Stats */}
@@ -84,7 +78,7 @@ const About = () => {
           <div className="flex flex-col gap-6 lg:col-span-8">
             <div className="glass-panel p-7 sm:p-8 reveal flex-1 flex flex-col justify-center">
               <h4 className="text-2xl sm:text-3xl font-bold text-text mb-4 leading-snug">
-                Building <span className="gradient-text">scalable web apps</span> &amp; <span className="gradient-text">smart AI products</span>.
+                Full-Stack &amp; <span className="gradient-text">AI Software Engineer</span>
               </h4>
               <p className="text-muted leading-relaxed mb-4 text-sm sm:text-base">
                 I'm <strong className="text-text font-semibold">Foziya Damtew</strong>, a Software Engineer based in Ethiopia. I specialize in full-stack web development (React, Next.js, Node.js, Python) and integrating machine learning models into real-world applications.
