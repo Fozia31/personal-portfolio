@@ -142,7 +142,7 @@ const Projects = () => {
               
               <div className="p-6 flex-grow flex flex-col">
                 <div className="flex items-center gap-2 mb-2 text-xs font-medium text-emerald-400">
-                  <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_5px_#10b981]"></span> 
+                  <span className="w-2 h-2 bg-emerald-400 rounded-full"></span> 
                   {project.demo !== '#' ? 'Live Demo' : 'GitHub Project'}
                 </div>
                 <h3 className="text-xl font-bold mb-2">{project.title}</h3>

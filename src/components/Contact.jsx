@@ -69,9 +69,6 @@ const Contact = () => {
 
   return (
     <section id="contact" className="section relative overflow-hidden">
-      <div className="absolute top-1/3 -left-48 w-80 h-80 bg-accent-purple/10 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-48 w-80 h-80 bg-accent-blue/10 blur-[120px] rounded-full pointer-events-none" />
-
       <div className="container max-w-5xl relative z-10">
         <div className="text-center mb-14 reveal">
           <span className="text-accent-neon text-xs uppercase tracking-[3px] font-semibold block mb-3">
@@ -119,9 +116,7 @@ const Contact = () => {
           </div>
 
           {/* Right: Clean, Compact Form */}
-          <div className="lg:col-span-7 glass-panel p-6 sm:p-8 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent-purple via-accent-neon to-accent-blue" />
-
+          <div className="lg:col-span-7 glass-panel p-6 sm:p-8">
             <h3 className="text-xl font-bold mb-1 text-text">Send a Message</h3>
             <p className="text-sm text-muted mb-6">Fill out the form and I&apos;ll get back to you soon.</p>
 

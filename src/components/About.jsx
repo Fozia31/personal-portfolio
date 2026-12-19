@@ -31,9 +31,6 @@ const highlights = [
 const About = () => {
   return (
     <section id="about" className="section relative overflow-hidden">
-      <div className="absolute top-1/4 left-0 w-96 h-96 bg-accent-purple/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-accent-blue/8 rounded-full blur-[100px] pointer-events-none" />
-
       <div className="container relative z-10 max-w-5xl">
         {/* Section Header */}
         <div className="text-center mb-14 reveal">

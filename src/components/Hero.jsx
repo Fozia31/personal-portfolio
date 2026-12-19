@@ -65,22 +65,12 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           className="lg:col-span-5 relative hidden lg:flex justify-end items-center"
         >
-          <div className="relative w-full max-w-[450px] aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border border-glass-border bg-glass-bg">
-            <div className="absolute inset-0 bg-gradient-to-tr from-accent-purple/20 to-transparent mix-blend-overlay z-10" />
+          <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border border-glass-border bg-glass-bg">
             <img 
               src={profileImg} 
               alt="Foziya Damtew" 
-              className="w-full h-full object-cover object-center scale-[1.02] hover:scale-105 transition-transform duration-700" 
+              className="w-full h-full object-cover object-center" 
             />
-            <div className="absolute -left-6 top-1/4 glass-panel p-4 rounded-2xl shadow-xl z-20 backdrop-blur-xl animate-float-1 border-white/10 flex items-center gap-3">
-               <div className="w-10 h-10 rounded-full bg-accent-blue/20 flex items-center justify-center text-accent-blue">
-                  <span className="font-bold text-lg">{"{ }"}</span>
-               </div>
-               <div>
-                 <p className="text-xs text-muted font-medium uppercase tracking-wider">Focus</p>
-                 <p className="font-semibold text-text text-sm">Full-Stack &amp; AI</p>
-               </div>
-            </div>
           </div>
         </Motion.div>
       </div>

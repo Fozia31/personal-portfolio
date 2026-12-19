@@ -65,8 +65,6 @@ function App() {
             WebkitMaskImage: 'radial-gradient(ellipse 90% 85% at 50% 45%, black 55%, transparent 100%)',
           }}
         ></div>
-        <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full blur-[100px] opacity-25 animate-float-1" style={{ background: 'radial-gradient(circle, #8B5CF6 0%, transparent 70%)' }}></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full blur-[100px] opacity-20 animate-float-2" style={{ background: 'radial-gradient(circle, #C4B5FD 0%, transparent 70%)' }}></div>
       </div>
       
       <Navbar scrollY={scrollY} theme={theme} toggleTheme={toggleTheme} />

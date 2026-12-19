@@ -95,10 +95,6 @@ const Skills = () => {
 
   return (
     <section id="skills" className="section relative overflow-hidden">
-      {/* Soft Background Glows */}
-      <div className="absolute top-1/4 -left-48 w-80 h-80 bg-accent-purple/10 blur-[120px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-1/4 -right-48 w-80 h-80 bg-accent-blue/10 blur-[120px] rounded-full pointer-events-none"></div>
-
       <div className="container relative z-10 max-w-5xl">
         <div className="text-center mb-14 reveal">
           <span className="text-accent-neon text-xs uppercase tracking-[3px] font-bold block mb-3">Expertise</span>
@@ -114,11 +110,9 @@ const Skills = () => {
           {skillCategories.map((category, idx) => (
             <div
               key={category.title}
-              className="glass-panel p-6 sm:p-7 reveal group relative overflow-hidden hover:-translate-y-1 transition-all duration-300"
+              className="glass-panel p-6 sm:p-7 reveal group hover:-translate-y-1 hover:border-accent-purple/40 transition-all duration-300"
               style={{ animationDelay: `${idx * 0.08}s` }}
             >
-              {/* Subtle top accent line */}
-              <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${category.accent} opacity-60 group-hover:opacity-100 transition-opacity`}></div>
 
               <div className="flex items-center gap-3.5 mb-6">
                 <div className={`p-2.5 rounded-xl bg-accent-purple/10 border border-glass-border ${category.iconColor} group-hover:scale-110 transition-transform duration-300`}>
