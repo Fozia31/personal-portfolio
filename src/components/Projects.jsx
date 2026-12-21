@@ -5,11 +5,41 @@ import { SiGithub } from 'react-icons/si';
 
 const projectsData = [
   {
+    id: 'esuas',
+    category: 'Full-Stack',
+    title: 'Esuas (እሷስ) — Safety & Rights Platform',
+    desc: 'Multilingual safety, consent, and rights education platform grounded in Ethiopian homes, schools, campuses, and workplaces.',
+    image: '/projects/esuas.jpg',
+    tags: ['React', 'Next.js', 'Tailwind CSS', 'Multilingual'],
+    demo: '#',
+    github: 'https://github.com/Fozia31',
+    details: {
+      problem: 'Students, families, and workplaces needed accessible, culturally grounded education on consent, body safety, digital safety, and Ethiopian law.',
+      solution: 'Built an age-tailored learning platform with four structured paths (Little Learners, Know Your Rights, Campus and Work, and Home and Family), interactive scenarios, and multilingual support.',
+      tech: 'React, Next.js, Tailwind CSS, Multilingual UI, Age-Tailored Learning Paths.'
+    }
+  },
+  {
+    id: 'mesob-market',
+    category: 'Full-Stack',
+    title: 'Mesob Market',
+    desc: 'Full-stack e-commerce marketplace with category & price filtering, live product search, ETB pricing, and an AI shopping assistant.',
+    image: '/projects/mesob-market.jpg',
+    tags: ['React', 'Node.js', 'Express', 'Tailwind CSS'],
+    demo: '#',
+    github: 'https://github.com/Fozia31',
+    details: {
+      problem: 'Shoppers and sellers needed a clean local marketplace supporting ETB pricing, multi-category discovery, and fast product filtering.',
+      solution: 'Built a responsive storefront and dashboard with real-time search, category & price-range filters, ratings, dark/light mode, and an integrated AI assistant.',
+      tech: 'React, Node.js, Express, Tailwind CSS, Product Filtering, AI Assistant.'
+    }
+  },
+  {
     id: 'nexus-cafe',
     category: 'Full-Stack',
     title: 'Nexus Cafe ERP',
     desc: 'Enterprise-grade SaaS platform for café and restaurant management with real-time updates.',
-    image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2647&auto=format&fit=crop',
+    image: '/projects/nexus-cafe.svg',
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Socket.IO'],
     demo: '#',
     github: 'https://github.com/Fozia31/nexus-cafe-saas',
@@ -24,7 +54,7 @@ const projectsData = [
     category: 'Full-Stack',
     title: 'Gorzo Healthcare Platform',
     desc: 'Full-stack healthcare platform connecting doctors and patients with AI assistance and real-time chat.',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2670&auto=format&fit=crop',
+    image: '/projects/gorzo.jpg',
     tags: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'WebSockets'],
     demo: '#',
     github: 'https://github.com/Fozia31/Gorzo',
@@ -39,7 +69,7 @@ const projectsData = [
     category: 'AI & ML',
     title: 'ASTU Complaint System',
     desc: 'Role-based complaint management platform for ASTU with JWT auth and AI RAG support.',
-    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2670&auto=format&fit=crop',
+    image: '/projects/astu-complaint.jpg',
     tags: ['React', 'Node.js', 'MongoDB', 'JWT', 'AI RAG'],
     demo: '#',
     github: 'https://github.com/Fozia31/astu-complaint-system',
@@ -54,7 +84,7 @@ const projectsData = [
     category: 'AI & ML',
     title: 'AI ChatBot (Groq Llama 3.3)',
     desc: 'Full-stack AI chatbot with a sleek React + TypeScript UI and fast Bun + Express backend.',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2670&auto=format&fit=crop',
+    image: '/projects/ai-chatbot.svg',
     tags: ['React', 'TypeScript', 'Bun', 'Express', 'Groq AI'],
     demo: '#',
     github: 'https://github.com/Fozia31/ChatBot',
@@ -69,7 +99,7 @@ const projectsData = [
     category: 'Frontend',
     title: 'GrantFlow Platform',
     desc: 'Responsive web application for grant discovery and management with interactive analytics.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2670&auto=format&fit=crop',
+    image: '/projects/grantflow.svg',
     tags: ['React', 'Tailwind CSS', 'Vite'],
     demo: 'https://grant-flow-sigma.vercel.app/',
     github: 'https://github.com/Fozia31/GrantFlow',
@@ -84,7 +114,7 @@ const projectsData = [
     category: 'Full-Stack',
     title: 'E-commerce Web Application',
     desc: 'Full-stack e-commerce platform featuring a responsive frontend and a robust REST API.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2670&auto=format&fit=crop',
+    image: '/projects/ecommerce.svg',
     tags: ['React 19', 'Node.js', 'Express.js 5', 'Tailwind CSS v4'],
     demo: 'https://e-commerce-olive-delta.vercel.app/',
     github: 'https://github.com/CSEC-PROJECT/E-commerce',
